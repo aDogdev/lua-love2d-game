@@ -15,6 +15,7 @@ function love.load()
     player.animations.up = anim8.newAnimation(player.grid("1-8", 3), 0.2)
 
     player.anim = player.animations.right
+    player.direction = 1
 end
 
 function love.update(dt)
@@ -23,11 +24,14 @@ function love.update(dt)
     if love.keyboard.isDown("d") or love.keyboard.isDown("right") then
         player.x = player.x + player.speed
         player.anim = player.animations.right
+        player.direction = 1
         isMoving = true
     end
 
     if love.keyboard.isDown("a") or love.keyboard.isDown("left") then
         player.x = player.x - player.speed
+        player.anim = player.animations.right
+        player.direction = -1
         isMoving = true
     end
 
@@ -51,5 +55,5 @@ function love.update(dt)
 end
 
 function love.draw()
-    player.anim:draw(player.spriteSheet, player.x, player.y, nill, 5, 5, 40, 40)
+    player.anim:draw(player.spriteSheet, player.x, player.y, nill, 5 * player.direction, 5, 40, 40)
 end
