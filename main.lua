@@ -16,6 +16,8 @@ function love.load()
 
     player.anim = player.animations.right
     player.direction = 1
+
+    background = love.graphics.newImage("sprites/bg.png")
 end
 
 function love.update(dt)
@@ -55,5 +57,6 @@ function love.update(dt)
 end
 
 function love.draw()
+    love.graphics.draw(background, 0, 0, nil, 3.5)
     player.anim:draw(player.spriteSheet, player.x, player.y, nill, 5 * player.direction, 5, 40, 40)
 end
