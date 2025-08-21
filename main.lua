@@ -1,5 +1,7 @@
 function love.load()
     anim8 = require("lib.anim8")
+    sti = require "lib/sti"
+    gameMap = sti("maps/grass-map.lua")
     love.graphics.setDefaultFilter("nearest", "nearest")
 
     player = {}
@@ -57,6 +59,6 @@ function love.update(dt)
 end
 
 function love.draw()
-    love.graphics.draw(background, 0, 0, nil, 3.5)
-    player.anim:draw(player.spriteSheet, player.x, player.y, nill, 5 * player.direction, 5, 40, 40)
+    gameMap:draw(0, 0, 2.5)
+    player.anim:draw(player.spriteSheet, player.x, player.y, nill, 3 * player.direction, 3, 40, 40)
 end
