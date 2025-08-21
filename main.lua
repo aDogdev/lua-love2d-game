@@ -25,6 +25,12 @@ end
 function love.update(dt)
     local isMoving = false
 
+    if love.keyboard.isDown("lshift") then
+        player.speed = 4.5
+    else
+        player.speed = 3
+    end
+
     if love.keyboard.isDown("d") or love.keyboard.isDown("right") then
         player.x = player.x + player.speed
         player.anim = player.animations.right
