@@ -18,8 +18,6 @@ function love.load()
 
     player.anim = player.animations.right
     player.direction = 1
-
-    background = love.graphics.newImage("sprites/bg.png")
 end
 
 function love.update(dt)
